@@ -1,58 +1,44 @@
-import { PiCube } from "react-icons/pi";
-import { LuTruck } from "react-icons/lu";
-import { LuShield } from "react-icons/lu";
+import { FaStar, FaStarHalfAlt } from 'react-icons/fa';
+import { FiShoppingCart } from 'react-icons/fi';
 
-function ProductCard({ product }) {
+function formatPrice(price) {
+  return `$${price.toFixed(2)}`;
+}
+
+function Rating({ value }) {
   return (
-    <div>
-
-    <div style = {{fontSize: '14px', fontWeight: '400', color: '#4A5565', marginBottom: '24px'}}>
-        <p>Products / {product.name}</p>
+    <div className="rating">
+      {Array.from({ length: Math.floor(value) }).map((_, index) => (
+        <FaStar key={`star-${index}`} aria-hidden="true" />
+      ))}
+      {value % 1 !== 0 && <FaStarHalfAlt aria-hidden="true" />}
+      <p>({value.toFixed(1)})</p>
     </div>
+  );
+}
 
-    <div style = {{}}>
-        <h1>{product.name}</h1>
+function ProductCard({ product, addToCart, inCart, disabled }) {
+  return (
+    <article className="product-card">
+      <a className="product-image" href={`#/product/${product.id}`}>
+        <img src={product.image} alt={product.name} />
+      </a>
 
+      <div className="product-body">
+        <a href={`#/product/${product.id}`}>
+          <h2>{product.name}</h2>
+        </a>
+        <Rating value={product.rating} />
 
-    </div>
-
-    <div style = {{}}>
-        <div>
-            <PiCube />
-            <h1>Quality Assured</h1>
-            <h2>Premium grade material</h2>
+        <div className="card-bottom">
+          <strong>{formatPrice(product.price)}</strong>
+          <button disabled={disabled} onClick={() => addToCart(product)}>
+            <FiShoppingCart aria-hidden="true" />
+            {product.stock_quantity === 0 ? 'Out of stock' : inCart ? 'Add More' : 'Add to Cart'}
+          </button>
         </div>
-
-        <div>
-            <LuTruck />
-            <h1>Fast Delivery</h1>
-            <h2>2-5 business days</h2>
-        </div>
-
-         <div>
-            <LuShield />
-            <h1>Warranty</h1>
-            <h2>30-day guarantee</h2>
-        </div>
-
-
-        
-    </div> 
-
-
-
-
-
-
-
-    <div style={{ border: '1px solid red', padding: '20px' }}>
-      <h2>{product.name}</h2>
-      <p>Цена: ${product.price}</p>
-      <p>Рейтинг: {product.rating}</p>
-    </div>
-
-    </div>
-
+      </div>
+    </article>
   );
 }
 
