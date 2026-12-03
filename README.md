@@ -1,0 +1,80 @@
+# BuildMart — вариант 2
+
+Интернет-магазин стройматериалов. Витрина на React работает с REST API на NestJS, TypeORM и PostgreSQL. Redis кэширует страницы каталога. Миграция при старте создаёт таблицы, загружает шесть демонстрационных товаров и добавляет промокод `SAVE10`.
+
+## Локальный запуск
+
+1. Установите Node.js 24 LTS и запустите Docker Desktop.
+2. Из корня репозитория выполните команды. В `.env` задайте случайный `JWT_SECRET` длиной от 32 байт.
+
+   ```powershell
+   Copy-Item .env.example .env
+   docker compose up --build -d
+   ```
+
+3. В отдельном терминале из корня репозитория запустите витрину.
+
+   ```powershell
+   cd internet-shop
+   npm.cmd ci
+   npm.cmd run dev
+   ```
+
+4. Откройте [витрину](http://localhost:5173/), [Swagger UI](http://localhost:3000/docs) или [схему OpenAPI](http://localhost:3000/docs-json). Если Vite выбрал другой порт, добавьте его origin в `CORS_ORIGINS` и повторите `docker compose up -d`.
+
+Каталог доступен гостям. Для корзины зарегистрируйтесь через **Sign in → Create account**. Добавьте товар, откройте корзину и введите `SAVE10`. Корзина привязана к аккаунту в PostgreSQL.
+
+### Администратор
+
+Зарегистрируйте аккаунт и назначьте ему роль из терминала с доступом к сервису.
+
+```powershell
+docker compose exec app node dist/admin.js admin@example.com
+```
+
+В Swagger войдите через `POST /api/auth/login`, скопируйте `access_token` и вставьте его в **Authorize**. Роль считывается из БД при каждом защищённом запросе. Создание, редактирование и удаление товаров выполняются через Swagger или другой REST-клиент.
+
+## API
+
+| Метод | Путь | Доступ |
+| --- | --- | --- |
+| POST | `/api/auth/register`, `/api/auth/login` | Все |
+| GET | `/api/products`, `/api/products/:id` | Все |
+| POST | `/api/products` | Admin |
+| PATCH, DELETE | `/api/products/:id` | Admin |
+| GET | `/api/cart` | Авторизованные |
+| POST | `/api/cart/items`, `/api/cart/apply-promo` | Авторизованные |
+| PATCH, DELETE | `/api/cart/items/:id` | Владелец корзины |
+
+У списка товаров есть параметры `page`, `limit`, `search`, `min_price`, `max_price`, `min_rating`, `sort_by` (`title` или `price`) и `order` (`asc` или `desc`). В ответе возвращаются `items` и `meta`. Поиск и пагинация выполняются PostgreSQL. При записи товара Redis меняет версию ключей каталога, а предыдущие записи удаляются по TTL. Удаление товара каскадно удаляет его из корзин.
+
+Для добавления позиции передайте `{ "product_id": 1, "quantity": 2 }`. Для изменения передайте `{ "quantity": 3 }`, используя `id` позиции корзины. Для скидки передайте `{ "code": "SAVE10" }`.
+
+## Переменные окружения
+
+| Переменная | Назначение |
+| --- | --- |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Учётные данные локального PostgreSQL |
+| `DATABASE_URL` | Строка подключения PostgreSQL. Compose формирует локальную по умолчанию |
+| `REDIS_URL` | Строка подключения Redis. В Compose по умолчанию `redis://redis:6379` |
+| `PORT` | Порт API. По умолчанию `3000`. Render задаёт переменную автоматически |
+| `JWT_SECRET` | Случайный секрет для подписи JWT, от 32 байт |
+| `CORS_ORIGINS` | Разрешённые адреса витрины через запятую, без завершающего слеша |
+| `CACHE_TTL_SECONDS` | Время жизни записи каталога, по умолчанию 90 секунд |
+| `VITE_API_URL` | Адрес API с суффиксом `/api`. Устанавливается в `internet-shop/.env` перед сборкой витрины |
+| `CLOUDINARY_URL` | Данные Cloudinary для команды `npm run media` |
+| `API_URL`, `ADMIN_TOKEN` | Адрес API с суффиксом `/api` и токен администратора для загрузки изображений |
+
+## Развёртывание
+
+1. Создайте PostgreSQL в [Neon](https://neon.com/docs/connect/connect-from-any-app). Для `DATABASE_URL` используйте прямую строку подключения с TLS (`sslmode=require`). Миграции запускаются автоматически.
+2. Создайте Redis-совместимый [Render Key Value](https://render.com/docs/key-value) в регионе бэкенда и используйте его внутренний URL для `REDIS_URL`.
+3. Подключите Git-репозиторий как [Render Blueprint](https://render.com/docs/infrastructure-as-code). Конфигурация `render.yaml` запускает бэкенд из Dockerfile. Задайте `DATABASE_URL`, `REDIS_URL` и `CORS_ORIGINS`. Для назначения первого администратора можно запустить `npm.cmd run build` и `npm.cmd run admin -- admin@example.com` из `backend`, передав прямой URL Neon через окружение.
+4. Задайте витрине `VITE_API_URL=https://<service>.onrender.com/api`. Swagger будет доступен по адресу `https://<service>.onrender.com/docs`.
+5. Для [Cloudinary](https://cloudinary.com/documentation/image_upload_api_reference#upload) задайте `CLOUDINARY_URL`, `API_URL` и `ADMIN_TOKEN` в окружении или в корневом `.env`. Из каталога `backend` выполните `npm.cmd run media`. Скрипт загружает изображения и обновляет массивы URL через API администратора. Исходные демонстрационные изображения используют три размера и кадрирования одного снимка на товар. Также можно задать три разных фотографии товара через `PATCH /api/products/:id`.
+
+Публичные адреса API и Swagger появятся после развёртывания в аккаунте Render.
+
+## Git Flow
+
+Основная ветка — `master`, интеграционная — `develop`. Изменения вносите через `feature/*` от `develop`. Используйте Conventional Commits, например `feat: add catalog filters`.
