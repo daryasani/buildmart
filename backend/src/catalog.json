@@ -1,0 +1,230 @@
+[
+  {
+    "title": "Exterior Paint Set",
+    "description": "Professional-grade exterior paint set designed to withstand harsh weather conditions. This premium paint offers excellent coverage, durability, and color retention. Perfect for residential and commercial exterior surfaces.",
+    "price": 45.99,
+    "rating": 3.5,
+    "stock_quantity": 100,
+    "images": [
+      "https://images.unsplash.com/photo-1673297821205-e0575bbc2ab7?auto=format&fit=max&w=1080",
+      "https://images.unsplash.com/photo-1673297821205-e0575bbc2ab7?auto=format&fit=crop&w=800&h=600&crop=entropy",
+      "https://images.unsplash.com/photo-1673297821205-e0575bbc2ab7?auto=format&fit=crop&w=800&h=800&crop=center"
+    ],
+    "specs": [
+      {
+        "name": "VOLUME",
+        "value": "5 gallons total"
+      },
+      {
+        "name": "COVERAGE",
+        "value": "400 sq ft per gallon"
+      },
+      {
+        "name": "DRY TIME",
+        "value": "2-4 hours"
+      },
+      {
+        "name": "TYPE",
+        "value": "100% Acrylic Latex"
+      },
+      {
+        "name": "FINISH",
+        "value": "Satin"
+      },
+      {
+        "name": "COLORS",
+        "value": "Assorted neutral tones"
+      }
+    ]
+  },
+  {
+    "title": "Plywood Sheets",
+    "description": "Versatile construction-grade plywood sheets suitable for a wide range of applications. These sheets are engineered for strength and dimensional stability, perfect for subfloors, roofing, walls, and general construction.",
+    "price": 52.99,
+    "rating": 4.5,
+    "stock_quantity": 100,
+    "images": [
+      "https://images.unsplash.com/photo-1704167674713-649193461719?auto=format&fit=max&w=1080",
+      "https://images.unsplash.com/photo-1704167674713-649193461719?auto=format&fit=crop&w=800&h=600&crop=entropy",
+      "https://images.unsplash.com/photo-1704167674713-649193461719?auto=format&fit=crop&w=800&h=800&crop=center"
+    ],
+    "specs": [
+      {
+        "name": "DIMENSIONS",
+        "value": "4' x 8'"
+      },
+      {
+        "name": "GRADE",
+        "value": "CDX"
+      },
+      {
+        "name": "EXPOSURE",
+        "value": "Exterior grade"
+      },
+      {
+        "name": "THICKNESS",
+        "value": "3/4 inch"
+      },
+      {
+        "name": "PLIES",
+        "value": "7-ply construction"
+      },
+      {
+        "name": "VENEER",
+        "value": "Softwood"
+      }
+    ]
+  },
+  {
+    "title": "Premium Cement Bags",
+    "description": "High-quality Portland cement bags designed for heavy-duty construction projects. Our premium cement offers exceptional strength, durability, and workability. Ideal for foundations, structural work, and general concrete applications. Each bag contains precisely measured and tested cement that meets international quality standards.",
+    "price": 24.99,
+    "rating": 5,
+    "stock_quantity": 100,
+    "images": [
+      "https://images.unsplash.com/photo-1718117075248-3d3c3cd65264?auto=format&fit=max&w=1080",
+      "https://images.unsplash.com/photo-1718117075248-3d3c3cd65264?auto=format&fit=crop&w=800&h=600&crop=entropy",
+      "https://images.unsplash.com/photo-1718117075248-3d3c3cd65264?auto=format&fit=crop&w=800&h=800&crop=center"
+    ],
+    "specs": [
+      {
+        "name": "WEIGHT",
+        "value": "50 lbs per bag"
+      },
+      {
+        "name": "COMPRESSIVE STRENGTH",
+        "value": "3500 PSI at 28 days"
+      },
+      {
+        "name": "COVERAGE",
+        "value": "Approximately 0.45 cubic feet"
+      },
+      {
+        "name": "TYPE",
+        "value": "Portland Cement Type I/II"
+      },
+      {
+        "name": "SETTING TIME",
+        "value": "2-4 hours initial set"
+      },
+      {
+        "name": "STORAGE LIFE",
+        "value": "6 months in sealed bag"
+      }
+    ]
+  },
+  {
+    "title": "Premium Lumber Planks",
+    "description": "Premium kiln-dried lumber planks perfect for all your woodworking and construction needs. These high-grade wooden planks are carefully selected for strength and appearance. Suitable for framing, decking, furniture making, and various carpentry projects.",
+    "price": 89.99,
+    "rating": 4.5,
+    "stock_quantity": 100,
+    "images": [
+      "https://images.unsplash.com/photo-1764025390519-1ccc15d719a8?auto=format&fit=max&w=1080",
+      "https://images.unsplash.com/photo-1764025390519-1ccc15d719a8?auto=format&fit=crop&w=800&h=600&crop=entropy",
+      "https://images.unsplash.com/photo-1764025390519-1ccc15d719a8?auto=format&fit=crop&w=800&h=800&crop=center"
+    ],
+    "specs": [
+      {
+        "name": "DIMENSIONS",
+        "value": "2\" x 6\" x 8'"
+      },
+      {
+        "name": "GRADE",
+        "value": "Premium Select"
+      },
+      {
+        "name": "TREATMENT",
+        "value": "Pressure-treated option available"
+      },
+      {
+        "name": "WOOD TYPE",
+        "value": "Douglas Fir"
+      },
+      {
+        "name": "MOISTURE CONTENT",
+        "value": "15% kiln-dried"
+      },
+      {
+        "name": "QUANTITY",
+        "value": "Sold individually"
+      }
+    ]
+  },
+  {
+    "title": "Red Clay Bricks",
+    "description": "Traditional red clay bricks manufactured to the highest standards. These durable bricks are perfect for walls, patios, pathways, and architectural features. Fire-hardened for exceptional strength and weather resistance.",
+    "price": 0.89,
+    "rating": 4,
+    "stock_quantity": 100,
+    "images": [
+      "https://images.unsplash.com/photo-1761358270922-5a4df4ab9782?auto=format&fit=max&w=1080",
+      "https://images.unsplash.com/photo-1761358270922-5a4df4ab9782?auto=format&fit=crop&w=800&h=600&crop=entropy",
+      "https://images.unsplash.com/photo-1761358270922-5a4df4ab9782?auto=format&fit=crop&w=800&h=800&crop=center"
+    ],
+    "specs": [
+      {
+        "name": "DIMENSIONS",
+        "value": "8\" x 4\" x 2.25\""
+      },
+      {
+        "name": "COMPRESSIVE STRENGTH",
+        "value": "3000+ PSI"
+      },
+      {
+        "name": "COLOR",
+        "value": "Classic red"
+      },
+      {
+        "name": "MATERIAL",
+        "value": "Fire-hardened clay"
+      },
+      {
+        "name": "WATER ABSORPTION",
+        "value": "Less than 8%"
+      },
+      {
+        "name": "WEIGHT",
+        "value": "4.5 lbs per brick"
+      }
+    ]
+  },
+  {
+    "title": "Steel I-Beams",
+    "description": "Heavy-duty structural steel I-beams engineered for maximum load-bearing capacity. These professional-grade beams are essential for large construction projects, building frames, and structural support applications.",
+    "price": 349.99,
+    "rating": 5,
+    "stock_quantity": 100,
+    "images": [
+      "https://images.unsplash.com/photo-1707236527163-bd3478178466?auto=format&fit=max&w=1080",
+      "https://images.unsplash.com/photo-1707236527163-bd3478178466?auto=format&fit=crop&w=800&h=600&crop=entropy",
+      "https://images.unsplash.com/photo-1707236527163-bd3478178466?auto=format&fit=crop&w=800&h=800&crop=center"
+    ],
+    "specs": [
+      {
+        "name": "LENGTH",
+        "value": "20 feet"
+      },
+      {
+        "name": "MATERIAL",
+        "value": "ASTM A992 Grade 50 Steel"
+      },
+      {
+        "name": "YIELD STRENGTH",
+        "value": "50 ksi"
+      },
+      {
+        "name": "PROFILE",
+        "value": "W10x49"
+      },
+      {
+        "name": "WEIGHT",
+        "value": "980 lbs"
+      },
+      {
+        "name": "FINISH",
+        "value": "Mill finish"
+      }
+    ]
+  }
+]
