@@ -73,7 +73,7 @@ docker compose exec app node dist/admin.js admin@example.com
 4. Задайте витрине `VITE_API_URL=https://<service>.onrender.com/api`. Swagger будет доступен по адресу `https://<service>.onrender.com/docs`.
 5. Для [Cloudinary](https://cloudinary.com/documentation/image_upload_api_reference#upload) задайте `CLOUDINARY_URL`, `API_URL` и `ADMIN_TOKEN` в окружении или в корневом `.env`. Из каталога `backend` выполните `npm.cmd run media`. Скрипт загружает изображения и обновляет массивы URL через API администратора. Исходные демонстрационные изображения используют три размера и кадрирования одного снимка на товар. Также можно задать три разных фотографии товара через `PATCH /api/products/:id`.
 
-Публичные адреса API и Swagger появятся после развёртывания в аккаунте Render.
+Рабочий деплой BuildMart — [каталог через API](https://buildmart-api-bbpa.onrender.com/api/products), [Swagger UI](https://buildmart-api-bbpa.onrender.com/docs) и [схема OpenAPI](https://buildmart-api-bbpa.onrender.com/docs-json).
 
 ## Git Flow
 
