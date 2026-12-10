@@ -6,9 +6,9 @@
     "rating": 3.5,
     "stock_quantity": 100,
     "images": [
-      "https://images.unsplash.com/photo-1673297821205-e0575bbc2ab7?auto=format&fit=max&w=1080",
-      "https://images.unsplash.com/photo-1673297821205-e0575bbc2ab7?auto=format&fit=crop&w=800&h=600&crop=entropy",
-      "https://images.unsplash.com/photo-1673297821205-e0575bbc2ab7?auto=format&fit=crop&w=800&h=800&crop=center"
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831906/buildmart/product-1-0-3a5fe06d43ee.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831907/buildmart/product-1-1-a33ab0a9536c.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831908/buildmart/product-1-2-515a218bc4d1.jpg"
     ],
     "specs": [
       {
@@ -44,9 +44,9 @@
     "rating": 4.5,
     "stock_quantity": 100,
     "images": [
-      "https://images.unsplash.com/photo-1704167674713-649193461719?auto=format&fit=max&w=1080",
-      "https://images.unsplash.com/photo-1704167674713-649193461719?auto=format&fit=crop&w=800&h=600&crop=entropy",
-      "https://images.unsplash.com/photo-1704167674713-649193461719?auto=format&fit=crop&w=800&h=800&crop=center"
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831910/buildmart/product-2-0-66fb4abcf078.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831911/buildmart/product-2-1-95ba45463a80.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831912/buildmart/product-2-2-c2e1afd85087.jpg"
     ],
     "specs": [
       {
@@ -82,9 +82,9 @@
     "rating": 5,
     "stock_quantity": 100,
     "images": [
-      "https://images.unsplash.com/photo-1718117075248-3d3c3cd65264?auto=format&fit=max&w=1080",
-      "https://images.unsplash.com/photo-1718117075248-3d3c3cd65264?auto=format&fit=crop&w=800&h=600&crop=entropy",
-      "https://images.unsplash.com/photo-1718117075248-3d3c3cd65264?auto=format&fit=crop&w=800&h=800&crop=center"
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831914/buildmart/product-3-0-aa9bf4176636.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831915/buildmart/product-3-1-ec639c48a242.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831916/buildmart/product-3-2-fbdda9bd39e4.jpg"
     ],
     "specs": [
       {
@@ -120,9 +120,9 @@
     "rating": 4.5,
     "stock_quantity": 100,
     "images": [
-      "https://images.unsplash.com/photo-1764025390519-1ccc15d719a8?auto=format&fit=max&w=1080",
-      "https://images.unsplash.com/photo-1764025390519-1ccc15d719a8?auto=format&fit=crop&w=800&h=600&crop=entropy",
-      "https://images.unsplash.com/photo-1764025390519-1ccc15d719a8?auto=format&fit=crop&w=800&h=800&crop=center"
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831918/buildmart/product-4-0-91bc1660f2c2.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831919/buildmart/product-4-1-708e7f914986.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831921/buildmart/product-4-2-4a67963528dd.jpg"
     ],
     "specs": [
       {
@@ -158,9 +158,9 @@
     "rating": 4,
     "stock_quantity": 100,
     "images": [
-      "https://images.unsplash.com/photo-1761358270922-5a4df4ab9782?auto=format&fit=max&w=1080",
-      "https://images.unsplash.com/photo-1761358270922-5a4df4ab9782?auto=format&fit=crop&w=800&h=600&crop=entropy",
-      "https://images.unsplash.com/photo-1761358270922-5a4df4ab9782?auto=format&fit=crop&w=800&h=800&crop=center"
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831923/buildmart/product-5-0-e95aa57b5c0e.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831924/buildmart/product-5-1-22d70f56b9fa.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831925/buildmart/product-5-2-bb27f970193a.jpg"
     ],
     "specs": [
       {
@@ -196,9 +196,9 @@
     "rating": 5,
     "stock_quantity": 100,
     "images": [
-      "https://images.unsplash.com/photo-1707236527163-bd3478178466?auto=format&fit=max&w=1080",
-      "https://images.unsplash.com/photo-1707236527163-bd3478178466?auto=format&fit=crop&w=800&h=600&crop=entropy",
-      "https://images.unsplash.com/photo-1707236527163-bd3478178466?auto=format&fit=crop&w=800&h=800&crop=center"
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831927/buildmart/product-6-0-92fe2510eca8.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831928/buildmart/product-6-1-a98055177982.jpg",
+      "https://res.cloudinary.com/sl4bcnis/image/upload/v1796831929/buildmart/product-6-2-2e569983959f.jpg"
     ],
     "specs": [
       {
