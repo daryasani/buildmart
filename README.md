@@ -62,6 +62,7 @@ docker compose exec app node dist/admin.js admin@example.com
 | `PORT` | Порт API. По умолчанию `3000`. Render задаёт переменную автоматически |
 | `JWT_SECRET` | Случайный секрет для подписи JWT, от 32 байт |
 | `CORS_ORIGINS` | Разрешённые адреса витрины через запятую, без завершающего слеша |
+| `STOREFRONT_ORIGIN` | Дополнительный адрес публичной витрины в Render, без завершающего слеша |
 | `CACHE_TTL_SECONDS` | Время жизни записи каталога, по умолчанию 90 секунд |
 | `VITE_API_URL` | Адрес API с суффиксом `/api`. Устанавливается в `internet-shop/.env` перед сборкой витрины |
 | `CLOUDINARY_URL` | Данные Cloudinary для команды `npm run media` |
@@ -76,6 +77,8 @@ docker compose exec app node dist/admin.js admin@example.com
 5. Демонстрационный каталог уже содержит по три URL Cloudinary на товар. Для переноса изображений в другой аккаунт Cloudinary задайте `CLOUDINARY_URL`, `API_URL` и `ADMIN_TOKEN` в окружении или в корневом `.env` и выполните `npm.cmd run media` из каталога `backend`. Скрипт загружает изображения в выбранный аккаунт и сохраняет новые URL через API администратора. Заменить фотографии товара можно через `PATCH /api/products/:id`.
 
 Рабочий деплой BuildMart — [каталог через API](https://buildmart-api-bbpa.onrender.com/api/products), [Swagger UI](https://buildmart-api-bbpa.onrender.com/docs) и [схема OpenAPI](https://buildmart-api-bbpa.onrender.com/docs-json).
+
+Публичная витрина доступна на [BuildMart](https://buildmart-storefront.onrender.com). Render Static Site собирает её из каталога `internet-shop` с адресом публичного API в `VITE_API_URL`. На сервере этот адрес витрины добавлен через `STOREFRONT_ORIGIN`.
 
 ## Git Flow
 

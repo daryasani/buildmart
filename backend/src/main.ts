@@ -34,7 +34,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true, forbidNonWhitelisted: true }));
-  app.enableCors({ origin: (process.env.CORS_ORIGINS ?? 'http://localhost:5173').split(',').map((origin) => origin.trim()) });
+  const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:5173').split(',');
+  if (process.env.STOREFRONT_ORIGIN) allowedOrigins.push(process.env.STOREFRONT_ORIGIN);
+  app.enableCors({ origin: allowedOrigins.map((origin) => origin.trim()).filter(Boolean) });
   app.enableShutdownHooks();
   const options = new DocumentBuilder()
     .setTitle('BuildMart REST API').setVersion('1.0').addBearerAuth().build();
