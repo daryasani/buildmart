@@ -1,6 +1,6 @@
 import { FiSearch, FiShoppingCart } from 'react-icons/fi';
 
-function Header({ cartCount, search, setSearch, session, openAuth, logout, cartPending }) {
+function Header({ cartCount, search, setSearch, session, openAuth, cartPending }) {
   return (
     <header className="header">
       <div className="header-inner">
@@ -29,8 +29,9 @@ function Header({ cartCount, search, setSearch, session, openAuth, logout, cartP
           />
         </label>
 
-        <button className="account-button" disabled={cartPending}
-          onClick={session ? logout : openAuth}>{session ? 'Sign out' : 'Sign in'}</button>
+        {session
+          ? <a className="account-button" href="#/account">Account</a>
+          : <button className="account-button" disabled={cartPending} onClick={openAuth}>Sign in</button>}
 
         <a className="cart-link" href="#/cart" aria-label="Open cart">
           <FiShoppingCart aria-hidden="true" />

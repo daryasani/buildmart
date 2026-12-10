@@ -17,6 +17,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import ProductCard from './components/ProductCard';
 import EmptyCart from './pages/EmptyCart';
+import Account from './pages/Account';
 import { api, asProduct } from './api';
 import './App.css';
 
@@ -39,6 +40,9 @@ function getRoute() {
   if (hash === '/cart') {
     return { page: 'cart' };
   }
+  if (hash === '/account') {
+    return { page: 'account' };
+  }
 
   return { page: 'catalog' };
 }
@@ -57,6 +61,7 @@ function App() {
   const [cartError, setCartError] = useState('');
   const [cartPending, setCartPending] = useState(false);
   const [showAuth, setShowAuth] = useState(false);
+  const [catalogRevision, setCatalogRevision] = useState(0);
   const token = session?.access_token;
 
   useEffect(() => {
@@ -77,7 +82,7 @@ function App() {
       setCartError(error.message);
     });
     return () => controller.abort();
-  }, [token]);
+  }, [token, catalogRevision]);
 
   function updateSession(nextSession) {
     if (nextSession) localStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
@@ -120,11 +125,16 @@ function App() {
     <div className="app">
       <Header cartCount={cartCount} search={search} setSearch={setSearch}
         session={session} openAuth={() => setShowAuth(true)}
-        logout={() => updateSession(null)} cartPending={cartPending} />
+        cartPending={cartPending} />
 
       <main className="main">
         {showAuth && <AuthForm close={() => setShowAuth(false)} onSession={updateSession} />}
         {cartError && <p className="container error api-message" role="alert">{cartError}</p>}
+        {route.page === 'account' && (
+          <Account key={token} session={session} openAuth={() => setShowAuth(true)}
+            logout={() => updateSession(null)} cartPending={cartPending}
+            onProductsChanged={() => setCatalogRevision((revision) => revision + 1)} />
+        )}
         {route.page === 'catalog' && (
           <CatalogPage search={search} addToCart={addToCart} cart={items} cartPending={cartBusy} />
         )}
