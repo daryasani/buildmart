@@ -7,6 +7,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "test:integration": "node --test test/api.test.mjs",
     "start": "node --env-file-if-exists=../.env dist/main.js",
     "admin": "node --env-file-if-exists=../.env dist/admin.js",
     "media": "node --env-file-if-exists=../.env scripts/cloudinary.mjs"

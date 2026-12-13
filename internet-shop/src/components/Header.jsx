@@ -11,9 +11,6 @@ function Header({ cartCount, search, setSearch, session, openAuth, cartPending }
 
         <nav className="nav">
           <a href="#/">Products</a>
-          <a href="#/">Categories</a>
-          <a href="#/">Deals</a>
-          <a href="#/">About</a>
         </nav>
 
         <label className="search">

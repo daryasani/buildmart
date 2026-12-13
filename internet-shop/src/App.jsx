@@ -93,7 +93,7 @@ function App() {
     setShowAuth(false);
   }
 
-  async function changeCart(path, method, body) {
+  async function changeCart(path, method, body, reportError = setCartError) {
     if (!token) {
       setShowAuth(true);
       return false;
@@ -107,8 +107,10 @@ function App() {
       if (error.status === 401) {
         updateSession(null);
         setShowAuth(true);
+        setCartError(error.message);
+      } else {
+        reportError(error.message);
       }
-      setCartError(error.message);
       return false;
     } finally {
       setCartPending(false);
@@ -496,7 +498,13 @@ function ProductPage({ product, addToCart, cart, cartPending }) {
 
 function CartPage({ cart, changeCart, pending }) {
   const [promoCode, setPromoCode] = useState('');
+  const [promoError, setPromoError] = useState('');
   const itemPath = (id) => '/cart/items/' + id;
+
+  function applyPromo() {
+    setPromoError('');
+    void changeCart('/cart/apply-promo', 'POST', { code: promoCode }, setPromoError);
+  }
 
   function changeQuantity(item, difference) {
     const quantity = item.quantity + difference;
@@ -569,10 +577,15 @@ function CartPage({ cart, changeCart, pending }) {
                 type="text"
                 placeholder="Enter promo code"
                 value={promoCode}
-                onChange={(event) => setPromoCode(event.target.value)}
+                disabled={pending}
+                onChange={(event) => {
+                  setPromoCode(event.target.value);
+                  setPromoError('');
+                }}
               />
-              <button type="button" disabled={pending || !promoCode.trim()} onClick={() => changeCart('/cart/apply-promo', 'POST', { code: promoCode })}>Apply</button>
+              <button type="button" disabled={pending || !promoCode.trim()} onClick={applyPromo}>Apply</button>
             </div>
+            {promoError && <p className="error" role="alert">{promoError}</p>}
             {cart.promo_code && <p className="success">{cart.promo_code} applied</p>}
           </div>
         </div>

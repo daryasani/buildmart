@@ -1,6 +1,29 @@
-# BuildMart — вариант 2
+# BuildMart
 
 Интернет-магазин стройматериалов. Витрина на React работает с REST API на NestJS, TypeORM и PostgreSQL. Redis кэширует страницы каталога. Миграция при старте создаёт таблицы, загружает шесть демонстрационных товаров и добавляет промокод `SAVE10`.
+
+[Открыть магазин](https://buildmart-storefront.onrender.com) · [Swagger API](https://buildmart-api-bbpa.onrender.com/docs)
+
+![Каталог BuildMart с фильтрами и карточками товаров](docs/storefront.png)
+
+### Как обновляется каталог
+
+Когда администратор меняет цену, `AuthGuard` проверяет JWT, а `AdminGuard` проверяет роль по базе. Контроллер сохраняет новую цену в PostgreSQL и меняет версию ключей каталога в Redis. Следующий запрос загружает актуальные товары из PostgreSQL. Старые записи Redis истекают по TTL. [Проверка роли](backend/src/auth.ts) · [Обновление товара и кэш](backend/src/products.ts)
+
+## Интеграционные тесты
+
+Тесты проверяют запрет удаления товара для покупателя, изоляцию корзин и расчёт скидки `SAVE10`. Они создают временных пользователей, поэтому запускайте их в отдельном локальном окружении. Из корня репозитория в PowerShell:
+
+```powershell
+$env:PORT = '13087'
+$env:DATABASE_URL = 'postgresql://buildmart:buildmart_local@postgres:5432/buildmart'
+$env:REDIS_URL = 'redis://redis:6379'
+docker compose --env-file .env.example -p buildmart-portfolio-test up --build -d
+npm.cmd --prefix backend run test:integration
+docker compose --env-file .env.example -p buildmart-portfolio-test down -v
+```
+
+Последняя команда удаляет отдельную тестовую базу. Если API ещё запускается, дождитесь ответа `http://localhost:13087/api/products` и повторите тесты.
 
 ## Локальный запуск
 
