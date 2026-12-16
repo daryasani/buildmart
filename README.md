@@ -10,21 +10,6 @@
 
 Когда администратор меняет цену, `AuthGuard` проверяет JWT, а `AdminGuard` проверяет роль по базе. Контроллер сохраняет новую цену в PostgreSQL и меняет версию ключей каталога в Redis. Следующий запрос загружает актуальные товары из PostgreSQL. Старые записи Redis истекают по TTL. [Проверка роли](backend/src/auth.ts) · [Обновление товара и кэш](backend/src/products.ts)
 
-## Интеграционные тесты
-
-Тесты проверяют запрет удаления товара для покупателя, изоляцию корзин и расчёт скидки `SAVE10`. Они создают временных пользователей, поэтому запускайте их в отдельном локальном окружении. Из корня репозитория в PowerShell:
-
-```powershell
-$env:PORT = '13087'
-$env:DATABASE_URL = 'postgresql://buildmart:buildmart_local@postgres:5432/buildmart'
-$env:REDIS_URL = 'redis://redis:6379'
-docker compose --env-file .env.example -p buildmart-portfolio-test up --build -d
-npm.cmd --prefix backend run test:integration
-docker compose --env-file .env.example -p buildmart-portfolio-test down -v
-```
-
-Последняя команда удаляет отдельную тестовую базу. Если API ещё запускается, дождитесь ответа `http://localhost:13087/api/products` и повторите тесты.
-
 ## Локальный запуск
 
 1. Установите Node.js 24 LTS и запустите Docker Desktop.
@@ -58,6 +43,21 @@ docker compose exec app node dist/admin.js admin@example.com
 Войдите на витрину под этим аккаунтом и откройте **Account → Manage products**. Покупатель видит в **Account** свою роль и ссылку на корзину. Администратор также может добавить, изменить или удалить товар. После назначения роли заново войдите в аккаунт, чтобы обновить роль на витрине. API проверяет роль по БД при каждом защищённом запросе.
 
 Для проверки напрямую через Swagger войдите через `POST /api/auth/login` и вставьте `access_token` в **Authorize**.
+
+## Интеграционные тесты
+
+Тесты проверяют запрет удаления товара для покупателя, изоляцию корзин и расчёт скидки `SAVE10`. Они создают временных пользователей, поэтому запускайте их в отдельном локальном окружении. Из корня репозитория в PowerShell:
+
+```powershell
+$env:PORT = '13087'
+$env:DATABASE_URL = 'postgresql://buildmart:buildmart_local@postgres:5432/buildmart'
+$env:REDIS_URL = 'redis://redis:6379'
+docker compose --env-file .env.example -p buildmart-portfolio-test up --build -d
+npm.cmd --prefix backend run test:integration
+docker compose --env-file .env.example -p buildmart-portfolio-test down -v
+```
+
+Последняя команда удаляет отдельную тестовую базу. Если API ещё запускается, дождитесь ответа `http://localhost:13087/api/products` и повторите тесты.
 
 ## API
 
